@@ -56,6 +56,8 @@ de lo que falta: tu objetivo es convertirlos en tests reales que pasen.
 
 Arquitectura en capas, igual que las otras implementaciones:
 
+![Recorrido de una request: pipes, controller, service y repositorio; los errores terminan en el filtro global](docs/diagramas/capas.png)
+
 ```
 Controller   ->  HTTP: rutas, parámetros, códigos de estado. Sin lógica de negocio.
 Service      ->  Reglas de negocio. Lanza errores de dominio, no excepciones HTTP.
@@ -94,9 +96,7 @@ test/                          # Tests e2e (supertest)
 
 ### Modelo de datos
 
-```
-Clinica (1) ──> (N) Cliente (1) ──> (N) Mascota (1) ──> (1) HistoriaClinica (1) ──> (N) EntradaHistoriaClinica
-```
+![Modelo de datos: Clinica, Cliente, Mascota, HistoriaClinica y EntradaHistoriaClinica con sus relaciones](docs/diagramas/modelo-datos.png)
 
 ### Datos de ejemplo
 
@@ -189,6 +189,8 @@ te va a resultar familiar: está muy inspirado en él.
 1. **¿Por qué clases abstractas para los repositorios y no `interface`?** Las interfaces de
    TypeScript no existen en runtime, así que Nest no puede usarlas como token de inyección. Una
    clase abstracta sí existe y además sirve como tipo. Ver `clinicas/clinica.repository.ts`.
+
+   ![ClinicasService depende de ClinicaRepository; PersistenceModule decide la implementación con useClass](docs/diagramas/repositorio-di.png)
 
 2. **¿Por qué los servicios no lanzan `NotFoundException`?** Para que la lógica de negocio no
    dependa de HTTP. Los servicios lanzan errores de dominio (`RecursoNoEncontradoError`) y el
