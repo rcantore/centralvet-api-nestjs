@@ -1,0 +1,26 @@
+# Dependencias y build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE / SO
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Claude Code (igual que los proyectos hermanos)
+.claude/
+.claude-flow/
+CLAUDE.md
+.mcp.json
